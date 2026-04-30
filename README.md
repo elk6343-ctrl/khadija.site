@@ -1,2 +1,2 @@
-# khadija.site
+# khadija-site
 game
