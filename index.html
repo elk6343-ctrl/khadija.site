@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khadija ULTIMATE VIP GAME</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 1s;
+      background: radial-gradient(circle at top, #0b001a, #000, #050505);
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    #card {
+      position: relative;
+      z-index: 2;
+      width: 370px;
+      padding: 28px;
+      border-radius: 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 60px rgba(0, 255, 255, 0.15);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      background: linear-gradient(45deg, #00f5ff, #ff4dff, #00ff99);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      opacity: 0.85;
+      font-size: 14px;
+      margin: 6px 0;
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      background: linear-gradient(45deg, #00f5ff, #ff4dff);
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05)
+    }
+
+    @keyframes winFlash {
+      0% {
+        transform: scale(1)
+      }
+
+      25% {
+        transform: scale(1.1) rotate(2deg)
+      }
+
+      50% {
+        transform: scale(1.15) rotate(-2deg)
+      }
+
+      100% {
+        transform: scale(1);
+        filter: brightness(2)
+      }
+    }
+
+    .win {
+      animation: winFlash 1s ease;
+    }
+
+    #loader {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">Entering Khadija Universe...</div>
+  <canvas id="game"></canvas>
+
+  <div id="card">
+    <h1> KHADIJA ✨</h1>
+    <p>welcome to my space</p>
+    <p>Trust me and step into the game</p>
+    <button onclick="startIntro()">ENTER EXPERIENCE</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    for (let i = 0; i < 90; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0,255,255,0.5)";
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.y -= 0.5;
+        if (p.y < 0) p.y = canvas.height;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+    }, 1200);
+    let score = 0;
+    let time = 7;
+    let interval;
+
+    function startIntro() {
+      document.body.style.background = "radial-gradient(circle at bottom,#001a33,#000,#000)";
+      document.getElementById('card').innerHTML = `
+    <h1>⚠ BAC MODE</h1>
+    <p>focus... calm your mind</p>
+    <p>game will start in 3 seconds</p>
+  `;
+      setTimeout(() => startGame(), 3000);
+    }
+
+    function startGame() {
+      score = 0;
+      time = 7;
+      document.body.style.background = "radial-gradient(circle,#000,#001f33,#000)";
+      document.getElementById('card').innerHTML = `
+    <h1>⚡ REFLEX CHALLENGE</h1>
+    <p id='t'>time: 7</p>
+    <p id='s'>score: 0</p>
+    <button id='btn' onclick='clickMe()'>CLICK FAST</button>
+  `;
+      interval = setInterval(() => {
+        time--;
+        let t = document.getElementById('t');
+        if (t) t.innerText = 'time: ' + time;
+        if (time <= 0) {
+          clearInterval(interval);
+          gameOver();
+        }
+      }, 1000);
+    }
+
+    function clickMe() {
+      if (time <= 0) return;
+      score++;
+      document.getElementById('s').innerText = 'score: ' + score;
+      let btn = document.getElementById('btn');
+      btn.style.position = 'relative';
+      btn.style.left = (Math.random() * 120 - 60) + 'px';
+      btn.style.top = (Math.random() * 60 - 30) + 'px';
+      if (score >= 14) {
+        win();
+      }
+    }
+
+    function win() {
+      clearInterval(interval);
+      document.body.style.background = "radial-gradient(circle,#001a33,#000,#000)";
+      document.getElementById('card').classList.add('win');
+      document.getElementById('card').innerHTML = `
+    <h1> 🏆 VICTORY </h1>
+    <p>mr7ba bik f acc dyali </p>
+    <p>@elh_erche</p> 
+    <button onclick='location.reload()'>PLAY AGAIN</button>
+  `;
+      for (let i = 0; i < 160; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height,
+          r: Math.random() * 3
+        });
+      }
+    }
+
+    function gameOver() {
+      document.getElementById('card').innerHTML = `
+    <h1>❌ TRY AGAIN</h1>
+    <p>focus more hahaha </p>
+    <button onclick='location.reload()'>RETRY</button>
+  `;
+    }
+  </script>
+
+</body>
+
+</html>
